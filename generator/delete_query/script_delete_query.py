@@ -11,7 +11,7 @@ OUTPUT_FILE = BASE_DIR / "delete.sql"
 def main():
     urls = [
         line.strip()
-        for line in INPUT_FILE.read_text(encoding="utf-8").splitlines()
+        for line in INPUT_FILE.read_text(encoding="utf-8").replace(", ", "\n").splitlines()
         if line.strip()
     ]
 
