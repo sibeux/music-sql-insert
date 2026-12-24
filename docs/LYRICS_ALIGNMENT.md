@@ -152,6 +152,7 @@ Standard LRC line timestamps paired with inline `<mm:ss.xx>` word timestamps:
 ## Troubleshooting
 
 - **`Missing dependency: stable-ts (stable_whisper)`**: This usually means `python` is invoking the global Python installation instead of `.venv-lyrics`. Either activate the environment first (`.\.venv-lyrics\Scripts\Activate.ps1`) or run directly with `.\.venv-lyrics\Scripts\python.exe align_lyrics.py ...`. Also ensure `pip install -r requirements-lyrics.txt` has completed inside the venv.
+- **`ModuleNotFoundError: No module named 'PIL'` (or `send2trash`) when running other scripts (e.g., `rename_folder.py`)**: `.venv-lyrics` is isolated to alignment dependencies only and does not include `Pillow` or `send2trash`. Either run `deactivate` and use your system Python (or switch the VS Code Python interpreter back to system Python), or install the packages inside the venv with `.\.venv-lyrics\Scripts\python.exe -m pip install pillow send2trash`.
 - **`Demucs failed` or FFmpeg errors**: Verify `ffmpeg -version` works in the same terminal session.
 - **First run is slow**: On the first run, Demucs (`htdemucs`) and Whisper (`small`) automatically download their model weights and cache them locally for subsequent runs.
 - **Slight global timing offset**: If every word in a track is consistently early or late by a fixed amount, store a per-track `offset_ms` value in the database rather than re-running alignment.
