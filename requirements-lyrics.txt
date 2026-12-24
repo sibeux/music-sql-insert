@@ -1,0 +1,13 @@
+# Dependencies for align_lyrics.py (Demucs + stable-ts word-level forced alignment)
+# Install into a dedicated venv recommended:
+#   python -m venv .venv-lyrics
+#   .venv-lyrics\Scripts\activate
+#   pip install -r requirements-lyrics.txt
+#
+# If you have an NVIDIA GPU (CUDA), install PyTorch with CUDA first:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+demucs>=4.0.1
+stable-ts>=2.17.0
+mutagen>=1.47.0
+requests>=2.31.0

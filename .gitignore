@@ -16,3 +16,5 @@ script/
 3-jowomletre/
 4-worldwide/
 5-instrumental/
+.venv-lyrics/
+*_vocals.wav
